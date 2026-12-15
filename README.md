@@ -2,57 +2,128 @@
 
 **Predicting Scope 3 emissions today for a cleaner tomorrow.**
 
-A one-page investor pitch website for OmniScope AI, a climate-tech startup concept that helps manufacturers and exporters estimate Scope 3 greenhouse gas emissions.
+OmniScope AI is a climate-tech solution concept designed to help manufacturers and exporters estimate, analyze, and monitor their Scope 3 greenhouse gas emissions. By leveraging machine learning, the platform aims to turn complex emissions data into actionable insights that support sustainable industrial practices.
 
-**Course:** Innovation & Entrepreneurship, Assignment 1 of 3 (Innovation Pitch Landing Page)
-**Author:** Uzair Khan
-**Instructor:** Sir Ali Masood
-**University:** University of Management and Technology (UMT)
+## The Problem
 
-## Problem
-Industrial greenhouse gas emissions, mainly CO₂, trap heat in the atmosphere and contribute to climate change, global warming, melting glaciers and floods. Scope 3 emissions are indirect value-chain emissions (upstream and downstream) and are the hardest category for companies to measure.
+Industrial activities and global supply chains contribute significantly to greenhouse gas emissions. While companies increasingly recognize the importance of sustainability, measuring indirect emissions across their value chains remains challenging.
 
-## Solution
-OmniScope AI proposes a regression model trained on an existing emissions dataset. After training and testing, users would enter input values and receive a predicted emission value. Values above a configured threshold are flagged as a risk to SDGs 9, 12 and 13.
+Scope 3 emissions cover indirect emissions from upstream and downstream activities, making them particularly difficult for organizations to track and manage.
 
-## Features
-- Hero section with startup name, promise and call-to-action
-- "How? Why? What?" questions behind the idea
-- 3-I panels (Idea, Implementation, Impact) with a measurable project target
-- Illustrative emissions predictor with input validation
-- Accessible tabbed selector for the four innovation types (placed under Disruptive)
-- Founder profile (Entrepreneur)
-- Revenue model diagram: subscriptions, per-report fees, API licensing
-- Validated waitlist form with loading, success and error states
-- Responsive layout for phone, tablet and laptop
+## Our Solution
 
-## Project structure
-```
-omniscope-landing/
+OmniScope AI proposes an AI-powered emissions prediction platform that uses a regression-based machine learning model to estimate Scope 3 emissions.
+
+Users can provide relevant operational and supply-chain data to receive estimated emissions values. The platform aims to identify potential emission risks and support better decision-making aligned with UN Sustainable Development Goals 9, 12, and 13.
+
+## Key Features
+
+- **Startup Landing Page:** Introduces the platform, its vision, and its value proposition.
+- **Problem & Solution:** Explains the environmental challenge and the proposed approach.
+- **Innovation Framework:** Presents the Idea, Implementation, and Impact of the solution.
+- **Emissions Predictor:** Interactive demonstration for estimating emissions using user-provided inputs.
+- **Innovation Types:** Interactive exploration of four types of innovation.
+- **Founder Profile:** Introduces the entrepreneur behind the concept.
+- **Revenue Model:** Illustrates potential revenue streams, including subscriptions, per-report fees, and API licensing.
+- **Waitlist Form:** Includes input validation and loading, success, and error states.
+- **Responsive Design:** Optimized for mobile, tablet, and desktop screens.
+
+## Technology Stack
+
+- HTML5
+- CSS3
+- JavaScript
+- Machine Learning (Proposed Regression Model)
+
+## Project Structure
+
+```text
+omniscope-ai/
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
 ```
 
-## Run locally
-No build step or dependencies. Open `index.html` in any modern browser.
+## Getting Started
+
+### Run Locally
+
+No installation, build tools, or additional dependencies are required.
+
+1. Clone the repository:
+
+   ```bash
+   git clone YOUR_REPOSITORY_URL
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd omniscope-ai
+   ```
+
+3. Open `index.html` in your preferred web browser.
 
 ## Configuration
-`script.js` contains a `CONFIG` object:
 
-| Key | Purpose |
+The `script.js` file contains a `CONFIG` object for configuring the application's endpoints and demonstration settings.
+
+| Configuration | Description |
 |---|---|
-| `predictEndpoint` | POST `{production_tonnes, energy_mwh, export_distance_km}`, expects `{predicted_tco2e}` |
-| `waitlistEndpoint` | POST `{name, email, role}`, any 2xx response counts as success |
-| `demoThresholdTCO2e` | Demo warning threshold (arbitrary, not a scientific limit) |
+| `predictEndpoint` | Optional API endpoint for emissions prediction. |
+| `waitlistEndpoint` | Optional API endpoint for waitlist submissions. |
+| `demoThresholdTCO2e` | Configurable demonstration threshold for emissions warnings. |
 
-## Limitations
-- The predictor uses a placeholder formula, not a trained or validated model.
-- Both endpoints are empty by default, so the waitlist runs in demo mode and stores nothing.
-- Revenue streams are planned; no pricing is set and there are no customers yet.
+### API Payloads
 
-## Links
-- Repository: _add link_
-- Live site: _add link_
-- Demo video (2 min): _add link_
+**Prediction Request:**
+```json
+{
+  "production_tonnes": 100,
+  "energy_mwh": 50,
+  "export_distance_km": 500
+}
+```
+
+Expected response:
+
+```json
+{
+  "predicted_tco2e": 125.5
+}
+```
+
+**Waitlist Request:**
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "role": "Manufacturer"
+}
+```
+
+## Current Limitations
+
+- The emissions predictor currently uses an illustrative placeholder formula rather than a trained and validated machine learning model.
+- Prediction and waitlist API endpoints are optional and not connected by default.
+- The waitlist currently operates in demonstration mode and does not persist submissions.
+- Revenue streams represent proposed business models and are not yet commercially operational.
+- Emissions warning thresholds are illustrative and should not be interpreted as scientific or regulatory standards.
+
+## Future Development
+
+- Train and integrate a machine learning regression model using relevant emissions datasets.
+- Develop a backend API for real-time emissions predictions.
+- Introduce historical emissions tracking and reporting.
+- Expand analytical capabilities for supply-chain sustainability.
+- Explore integrations with industrial data systems.
+
+## Project Links
+
+- **Live Website:** Add deployment URL
+- **GitHub Repository:** https://github.com/hatimkhan-007/omniscope-ai
+
+---
+
+**OmniScope AI — Building a smarter, more sustainable industrial future.**
