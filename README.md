@@ -38,9 +38,6 @@ omniscope-landing/
 ## Run locally
 No build step or dependencies. Open `index.html` in any modern browser.
 
-## Deploy
-Push the folder to a GitHub repository, then enable **Settings → Pages**, choose the `main` branch and root folder.
-
 ## Configuration
 `script.js` contains a `CONFIG` object:
 
