@@ -1,103 +1,533 @@
-const CONFIG={
-predictEndpoint:'',
-waitlistEndpoint:'',
-demoThresholdTCO2e:400
+
+/* =========================================
+   OMNISCOPE AI - CONFIGURATION
+========================================= */
+
+const CONFIG = {
+    predictEndpoint: '',
+
+    supabaseUrl: 'https://xjlbrejuahhvtowbmfea.supabase.co',
+    supabaseKey: 'sb_publishable_LnaIVmjBmwSjr6L_XzVJ2w_N1A4bGFO',
+
+    demoThresholdTCO2e: 400
 };
-const $=id=>document.getElementById(id);
 
-const menu=$('menu'),links=$('links');
-menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+const $ = id => document.getElementById(id);
 
-const tabs=[...document.querySelectorAll('[role=tab]')];
-function selectTab(t,focus){
-tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).classList.toggle('on',on)});
-if(focus)t.focus();
-}
-tabs.forEach((t,i)=>{
-t.addEventListener('click',()=>selectTab(t));
-t.addEventListener('keydown',ev=>{
-const k=ev.key;let n=null;
-if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];
-else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
-else if(k==='Home')n=tabs[0];
-else if(k==='End')n=tabs[tabs.length-1];
-if(n){ev.preventDefault();selectTab(n,true)}
-});
-});
 
-async function predictEmissions(input){
-if(CONFIG.predictEndpoint){
-const res=await fetch(CONFIG.predictEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)});
-if(!res.ok)throw new Error('Prediction service returned '+res.status);
-const data=await res.json();
-if(typeof data.predicted_tco2e!=='number')throw new Error('Unexpected response from prediction service');
-return{value:data.predicted_tco2e,source:'backend model API'};
-}
-const v=(input.production_tonnes*0.35+input.energy_mwh*0.42+input.export_distance_km*0.02)/1000*10;
-return{value:v,source:'placeholder formula (demo only, not a trained model)'};
+/* =========================================
+   SUPABASE INITIALIZATION
+========================================= */
+
+if (!window.supabase) {
+    throw new Error(
+        'Supabase library not loaded. Check the Supabase CDN script in index.html.'
+    );
 }
 
-const fields=[['d1','e1','Production','production_tonnes'],['d2','e2','Energy','energy_mwh'],['d3','e3','Export distance','export_distance_km']];
-$('pf').addEventListener('submit',async ev=>{
-ev.preventDefault();
-const out=$('result'),btn=$('calc');
-const input={};let valid=true;
-fields.forEach(([id,eid,label,key])=>{
-const el=$(id),raw=el.value.trim(),n=Number(raw);
-let msg='';
-if(raw==='')msg=label+' is required.';
-else if(!Number.isFinite(n))msg='Enter a valid number.';
-else if(n<0)msg=label+' cannot be negative.';
-else if(n>1e9)msg='Value is too large.';
-$(eid).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');
-if(msg)valid=false;else input[key]=n;
-});
-if(!valid){out.hidden=true;return}
-btn.disabled=true;btn.textContent='Calculating...';
-out.hidden=false;out.className='result';out.replaceChildren();
-try{
-const r=await predictEmissions(input);
-const over=r.value>CONFIG.demoThresholdTCO2e;
-out.className='result '+(over?'warn':'ok');
-const val=document.createElement('div');val.className='val';
-val.textContent=r.value.toFixed(1)+' ';
-const u=document.createElement('small');u.textContent='tCO₂e (illustrative)';val.appendChild(u);
-const st=document.createElement('div');st.className='st';
-st.textContent=over?'⚠ Above the demo threshold of '+CONFIG.demoThresholdTCO2e+' tCO₂e. In a real product this would flag possible misalignment with SDGs 9, 12 and 13.':'✓ Below the demo threshold of '+CONFIG.demoThresholdTCO2e+' tCO₂e.';
-const src=document.createElement('div');src.className='src';
-src.textContent='Source: '+r.source+'. The threshold is arbitrary and for demonstration only, not a scientific limit.';
-out.append(val,st,src);
-}catch(err){
-out.className='result warn';out.textContent='Could not get a prediction: '+err.message;
-}finally{btn.disabled=false;btn.textContent='Predict emissions'}
+if (
+    !CONFIG.supabaseUrl.startsWith('https://') ||
+    !CONFIG.supabaseKey.startsWith('sb_publishable_')
+) {
+    throw new Error(
+        'Please configure your Supabase project URL and publishable key.'
+    );
+}
+
+const supabaseClient = window.supabase.createClient(
+    CONFIG.supabaseUrl,
+    CONFIG.supabaseKey
+);
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+const menu = $('menu');
+const links = $('links');
+
+menu.addEventListener('click', () => {
+    const opened = links.classList.toggle('open');
+
+    menu.setAttribute('aria-expanded', opened);
 });
 
-const wf=$('wl'),wbtn=$('wbtn'),ws=$('wstatus');
-if(!CONFIG.waitlistEndpoint)$('demonote').hidden=false;
-function status(cls,msg){ws.hidden=false;ws.className='wstatus '+cls;ws.textContent=msg}
-function setErr(id,eid,msg){const el=$(id);$(eid).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');return !msg}
-let busy=false;
-wf.addEventListener('submit',async ev=>{
-ev.preventDefault();
-if(busy)return;
-const name=$('n').value.trim(),email=$('em').value.trim().toLowerCase(),role=$('r').value;
-let ok=true;
-ok=setErr('n','en',name.length<2?'Please enter your full name (at least 2 characters).':/[0-9<>]/.test(name)?'Name should not contain numbers or symbols.':'')&&ok;
-ok=setErr('em','ee',!email?'Email is required.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)?'':'Please enter a valid email, e.g. name@example.com.')&&ok;
-ok=setErr('r','er',role?'':'Please select your role.')&&ok;
-if(!ok){ws.hidden=true;return}
-busy=true;wbtn.disabled=true;wbtn.textContent='Submitting...';
-try{
-if(!CONFIG.waitlistEndpoint){
-status('info','Demo mode: your details passed validation but were not saved, because no backend is connected yet.');
-}else{
-const res=await fetch(CONFIG.waitlistEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,role})});
-if(!res.ok)throw new Error('Server returned '+res.status);
-status('ok','Thank you, '+name.split(' ')[0]+'! You are on the OmniScope AI waitlist.');
-wf.reset();
+links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+        links.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+    });
+});
+
+
+/* =========================================
+   INNOVATION TABS
+========================================= */
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+
+function selectTab(tab, focus = false) {
+    tabs.forEach(item => {
+        const active = item === tab;
+
+        item.setAttribute('aria-selected', active);
+        item.tabIndex = active ? 0 : -1;
+
+        const panel = $(item.getAttribute('aria-controls'));
+
+        if (panel) {
+            panel.classList.toggle('on', active);
+        }
+    });
+
+    if (focus) {
+        tab.focus();
+    }
 }
-}catch(err){
-status('err2','Sorry, we could not add you to the waitlist. Please try again later. ('+err.message+')');
-}finally{busy=false;wbtn.disabled=false;wbtn.textContent='Join waitlist'}
+
+tabs.forEach((tab, index) => {
+
+    tab.addEventListener('click', () => {
+        selectTab(tab);
+    });
+
+    tab.addEventListener('keydown', event => {
+        let next = null;
+
+        if (event.key === 'ArrowRight') {
+            next = tabs[(index + 1) % tabs.length];
+        } else if (event.key === 'ArrowLeft') {
+            next = tabs[(index - 1 + tabs.length) % tabs.length];
+        } else if (event.key === 'Home') {
+            next = tabs[0];
+        } else if (event.key === 'End') {
+            next = tabs[tabs.length - 1];
+        }
+
+        if (next) {
+            event.preventDefault();
+            selectTab(next, true);
+        }
+    });
+
+});
+
+
+/* =========================================
+   EMISSIONS PREDICTOR
+========================================= */
+
+async function predictEmissions(input) {
+
+    // Connect to a real prediction API when configured.
+
+    if (CONFIG.predictEndpoint) {
+
+        const response = await fetch(CONFIG.predictEndpoint, {
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify(input)
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                'Prediction service returned ' + response.status
+            );
+        }
+
+        const data = await response.json();
+
+        if (
+            typeof data.predicted_tco2e !== 'number' ||
+            !Number.isFinite(data.predicted_tco2e) ||
+            data.predicted_tco2e < 0
+        ) {
+            throw new Error('Invalid prediction response.');
+        }
+
+        return {
+            value: data.predicted_tco2e,
+            source: 'Backend model API'
+        };
+    }
+
+    // Illustrative placeholder formula.
+    // This is NOT a trained machine learning model.
+
+    const value = (
+        input.production_tonnes * 0.35 +
+        input.energy_mwh * 0.42 +
+        input.export_distance_km * 0.02
+    ) / 1000 * 10;
+
+    return {
+        value,
+        source: 'Placeholder formula (demo only, not a trained model)'
+    };
+}
+
+
+const fields = [
+    ['d1', 'e1', 'Production', 'production_tonnes'],
+    ['d2', 'e2', 'Energy', 'energy_mwh'],
+    ['d3', 'e3', 'Export distance', 'export_distance_km']
+];
+
+
+$('pf').addEventListener('submit', async event => {
+
+    event.preventDefault();
+
+    const output = $('result');
+    const button = $('calc');
+
+    const input = {};
+
+    let valid = true;
+
+    fields.forEach(([id, errorId, label, key]) => {
+
+        const element = $(id);
+        const raw = element.value.trim();
+        const number = Number(raw);
+
+        let message = '';
+
+        if (raw === '') {
+            message = label + ' is required.';
+        } else if (!Number.isFinite(number)) {
+            message = 'Enter a valid number.';
+        } else if (number < 0) {
+            message = label + ' cannot be negative.';
+        } else if (number > 1e9) {
+            message = 'Value is too large.';
+        }
+
+        $(errorId).textContent = message;
+
+        element.setAttribute(
+            'aria-invalid',
+            message ? 'true' : 'false'
+        );
+
+        if (message) {
+            valid = false;
+        } else {
+            input[key] = number;
+        }
+
+    });
+
+
+    if (!valid) {
+        output.hidden = true;
+        return;
+    }
+
+
+    button.disabled = true;
+    button.textContent = 'Calculating...';
+
+    output.hidden = false;
+    output.className = 'result';
+    output.replaceChildren();
+
+
+    try {
+
+        const result = await predictEmissions(input);
+
+        const aboveThreshold =
+            result.value > CONFIG.demoThresholdTCO2e;
+
+
+        output.className = 'result ' +
+            (aboveThreshold ? 'warn' : 'ok');
+
+
+        const value = document.createElement('div');
+        value.className = 'val';
+
+        value.textContent = result.value.toFixed(1) + ' ';
+
+        const unit = document.createElement('small');
+
+        unit.textContent = 'tCO₂e (illustrative)';
+
+        value.appendChild(unit);
+
+
+        const message = document.createElement('div');
+        message.className = 'st';
+
+        message.textContent = aboveThreshold
+            ? '⚠ Above the demo threshold of ' +
+              CONFIG.demoThresholdTCO2e +
+              ' tCO₂e. In a real product this would flag possible misalignment with SDGs 9, 12 and 13.'
+            : '✓ Below the demo threshold of ' +
+              CONFIG.demoThresholdTCO2e +
+              ' tCO₂e.';
+
+
+        const source = document.createElement('div');
+        source.className = 'src';
+
+        source.textContent =
+            'Source: ' + result.source +
+            '. The threshold is arbitrary and for demonstration only, not a scientific limit.';
+
+
+        output.append(value, message, source);
+
+
+    } catch (error) {
+
+        output.className = 'result warn';
+
+        output.textContent =
+            'Could not get a prediction: ' + error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = 'Predict emissions';
+
+    }
+
+});
+
+
+/* =========================================
+   WAITLIST - SUPABASE INTEGRATION
+========================================= */
+
+const waitlistForm = $('wl');
+const waitlistButton = $('wbtn');
+const waitlistStatus = $('wstatus');
+
+const waitlistName = $('n');
+const waitlistEmail = $('em');
+const waitlistRole = $('r');
+
+let isSubmitting = false;
+
+
+// Hide demo mode notice because the database is connected.
+$('demonote').hidden = true;
+
+
+function showWaitlistStatus(type, message) {
+
+    waitlistStatus.hidden = false;
+
+    waitlistStatus.className = 'wstatus ' + type;
+
+    waitlistStatus.textContent = message;
+
+}
+
+
+function setWaitlistError(id, errorId, message) {
+
+    const element = $(id);
+
+    $(errorId).textContent = message;
+
+    element.setAttribute(
+        'aria-invalid',
+        message ? 'true' : 'false'
+    );
+
+    return !message;
+
+}
+
+
+// Validate waitlist form.
+function validateWaitlist(name, email, role) {
+
+    let valid = true;
+
+
+    valid = setWaitlistError(
+        'n',
+        'en',
+        name.length < 2 || name.length > 100
+            ? 'Name must contain between 2 and 100 characters.'
+            : /[0-9<>]/.test(name)
+                ? 'Please enter a valid name.'
+                : ''
+    ) && valid;
+
+
+    valid = setWaitlistError(
+        'em',
+        'ee',
+        !email
+            ? 'Email is required.'
+            : email.length > 254
+                ? 'Email address is too long.'
+                : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)
+                    ? ''
+                    : 'Please enter a valid email address.'
+    ) && valid;
+
+
+    const allowedRoles = [
+        'Factory owner',
+        'Exporter',
+        'Auditor / bank',
+        'Investor',
+        'Other'
+    ];
+
+    valid = setWaitlistError(
+        'r',
+        'er',
+        allowedRoles.includes(role)
+            ? ''
+            : 'Please select a valid role.'
+    ) && valid;
+
+
+    return valid;
+
+}
+
+
+// Submit registration to Supabase.
+waitlistForm.addEventListener('submit', async event => {
+
+    event.preventDefault();
+
+    if (isSubmitting) {
+        return;
+    }
+
+
+    const name = waitlistName.value.trim();
+
+    const email = waitlistEmail.value.trim().toLowerCase();
+
+    const role = waitlistRole.value;
+
+
+    // Validate fields.
+    if (!validateWaitlist(name, email, role)) {
+
+        waitlistStatus.hidden = true;
+
+        return;
+
+    }
+
+
+    // Start loading state.
+    isSubmitting = true;
+
+    waitlistButton.disabled = true;
+
+    waitlistButton.textContent = 'Submitting...';
+
+    waitlistStatus.hidden = true;
+
+
+    try {
+
+        // Insert registration into Supabase.
+        const { error } = await supabaseClient
+            .from('waitlist')
+            .insert([
+                {
+                    name: name,
+                    email: email,
+                    role: role
+                }
+            ]);
+
+
+        if (error) {
+
+            // Duplicate email.
+            if (error.code === '23505') {
+
+                throw new Error(
+                    'This email is already registered on our waitlist.'
+                );
+
+            }
+
+            // Database / network error.
+            throw error;
+
+        }
+
+
+        // Successful registration.
+        showWaitlistStatus(
+            'ok',
+            'Thank you, ' +
+            name.split(' ')[0] +
+            '! You are successfully registered for the OmniScope AI waitlist.'
+        );
+
+
+        // Clear form after successful submission.
+        waitlistForm.reset();
+
+
+        // Clear previous validation errors.
+        ['n', 'em', 'r'].forEach(id => {
+
+            $(id).setAttribute('aria-invalid', 'false');
+
+        });
+
+        ['en', 'ee', 'er'].forEach(id => {
+
+            $(id).textContent = '';
+
+        });
+
+
+    } catch (error) {
+
+        console.error('OmniScope AI Waitlist Error:', error);
+
+
+        if (
+            error.message ===
+            'This email is already registered on our waitlist.'
+        ) {
+
+            showWaitlistStatus(
+                'err2',
+                error.message
+            );
+
+        } else {
+
+            showWaitlistStatus(
+                'err2',
+                'Sorry, we could not complete your registration. Please try again later.'
+            );
+
+        }
+
+    } finally {
+
+        // Restore button.
+        isSubmitting = false;
+
+        waitlistButton.disabled = false;
+
+        waitlistButton.textContent = 'Join waitlist';
+
+    }
+
 });
