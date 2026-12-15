@@ -1,129 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OmniScope AI | Predicting Scope 3 emissions today for a cleaner tomorrow</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OmniScope AI helps manufacturers and exporters explore more accessible Scope 3 emissions intelligence.">
+    <meta name="theme-color" content="#112339">
+    <title>OmniScope AI | Predicting Scope 3 emissions today for a cleaner tomorrow</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="top">
-<nav aria-label="Main navigation"><a class="brand" href="#top">OmniScope&nbsp;AI</a>
-<button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation menu">&#9776;</button>
-<div class="links" id="links"><a href="#why">Why</a><a href="#3i">3-I</a><a href="#demo">Demo</a><a href="#innovation">Innovation</a><a href="#founder">Founder</a><a href="#money">Revenue</a><a href="#waitlist">Waitlist</a></div></nav>
-<div class="hero">
-<span class="tag">Scope 3 emissions intelligence</span>
-<h1>Omni<span>Scope</span> AI</h1>
-<p>Predicting Scope 3 emissions today for a cleaner tomorrow.</p>
-<a class="btn" href="#waitlist">Join the waitlist</a>
-</div>
-</header>
+    <header id="top">
+        <nav aria-label="Main navigation">
+            <a class="brand" href="#top">OmniScope&nbsp;AI</a>
+            <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Toggle navigation menu">&#9776;</button>
+            <div class="links" id="links">
+                <a href="#why">Why</a>
+                <a href="#3i">3-I</a>
+                <a href="#demo">Demo</a>
+                <a href="#innovation">Innovation</a>
+                <a href="#founder">Founder</a>
+                <a href="#money">Revenue</a>
+                <a href="#waitlist">Waitlist</a>
+            </div>
+        </nav>
 
-<section id="why"><div class="wrap">
-<span class="tag" style="color:#1f9d6b">The problem</span>
-<h2>Industrial emissions are choking our air and climate</h2>
-<p class="sub">Greenhouse gas emissions from industry, mainly carbon dioxide (CO₂), trap heat in the atmosphere and contribute to climate change, which drives global warming, melting glaciers and floods. <b>Scope 3</b> emissions are the indirect emissions across a company's value chain, both upstream (purchased materials, transport) and downstream (distribution, product use). They are different from <b>Scope 1</b> (direct factory emissions) and <b>Scope 2</b> (purchased energy), and they are usually the hardest to measure.</p>
-<div class="grid">
-<div class="card q"><b>How?</b>How can a factory know its Scope 3 emissions without costly audits and months of surveys?</div>
-<div class="card q"><b>Why?</b>Why do industries struggle to meet emission targets? Because they cannot see their Scope 3 number until it is too late.</div>
-<div class="card q"><b>What?</b>What if a model trained on existing data could predict the figure from a few simple inputs?</div>
-</div></div></section>
+        <div class="hero">
+            <span class="tag">Scope 3 emissions intelligence</span>
+            <h1>Omni<span>Scope</span> AI</h1>
+            <p>Predicting Scope 3 emissions today for a cleaner tomorrow.</p>
+            <a class="btn" href="#waitlist">Join the waitlist</a>
+        </div>
+    </header>
 
-<section id="3i" style="background:#fff"><div class="wrap">
-<span class="tag" style="color:#1f9d6b">The 3-I model</span>
-<h2>Idea, Implementation, Impact</h2><p class="sub">&nbsp;</p>
-<div class="grid">
-<div class="card"><div class="panel-n">I</div><h3>Idea</h3><p>An application that estimates Scope 3 carbon emissions for manufacturers and exporters. When an estimate exceeds a configured threshold, the industry is flagged as at risk of working against SDGs 9, 12 and 13 (industry and innovation, responsible production, climate action).</p></div>
-<div class="card"><div class="panel-n">I</div><h3>Implementation</h3><p>Planned: a regression model trained and tested on an existing emissions dataset. After training and testing, users enter input values and receive a predicted emission value. The demo below uses a placeholder, not this model.</p></div>
-<div class="card"><div class="panel-n">I</div><h3>Impact</h3><p>Industries see their emissions risk early, set reduction targets, and move toward cleaner production before limits are breached.</p></div>
-</div>
-<div class="impact"><strong>&lt; 5 min</strong><span><b>Measurable impact (project target, not yet achieved):</b> reduce the time to produce an initial Scope 3 estimate from weeks of manual data collection to under 5 minutes per report. The baseline is still to be validated.</span></div>
+    <main>
+        <section id="why">
+            <div class="wrap">
+                <span class="tag" style="color:#1f9d6b">The problem</span>
+                <h2>Industrial emissions are accelerating climate change</h2>
+                <p class="sub">Greenhouse gas emissions from industrial activity contribute to global warming and climate change. <b>Scope 3</b> emissions are indirect emissions across a company's value chain, including upstream activities such as purchased materials and transport, and downstream activities such as distribution and product use. They are distinct from <b>Scope 1</b> (direct emissions from owned or controlled sources) and <b>Scope 2</b> (indirect emissions from purchased energy), and can be especially challenging to measure.</p>
 
-<div id="demo" class="demo-wrap">
-<h3>Emissions predictor <span class="badge">Illustrative demo</span></h3>
-<div class="card">
-<p class="sub" style="margin-bottom:16px">This demo uses a placeholder formula for presentation only. It is not a trained or scientifically validated prediction.</p>
-<form id="pf" novalidate>
-<div class="demo">
-<div><label for="d1">Production (tonnes)</label><input id="d1" type="number" inputmode="decimal" min="0" step="any" value="500" required aria-describedby="e1"><div class="err" id="e1"></div></div>
-<div><label for="d2">Energy (MWh)</label><input id="d2" type="number" inputmode="decimal" min="0" step="any" value="800" required aria-describedby="e2"><div class="err" id="e2"></div></div>
-<div><label for="d3">Export distance (km)</label><input id="d3" type="number" inputmode="decimal" min="0" step="any" value="6000" required aria-describedby="e3"><div class="err" id="e3"></div></div>
-</div>
-<button class="btn btn-dark" id="calc" type="submit">Predict emissions</button>
-</form>
-<div id="result" class="result" hidden aria-live="polite"></div>
-<p class="note"><b>Disclaimer:</b> actual Scope 3 predictions require a trained and validated machine learning model and real data. The value and threshold shown here are for demonstration only.</p>
-</div>
-</div></div></section>
+                <div class="grid">
+                    <div class="card q"><b>How?</b>How can a factory estimate its Scope 3 emissions without costly audits and months of data collection?</div>
+                    <div class="card q"><b>Why?</b>Why do many industries struggle to understand their value-chain emissions? Because the required data can be difficult to collect and consolidate.</div>
+                    <div class="card q"><b>What?</b>What if a model trained on relevant emissions data could estimate emissions from a small set of practical inputs?</div>
+                </div>
+            </div>
+        </section>
 
-<section id="innovation"><div class="wrap">
-<span class="tag" style="color:#1f9d6b">Innovation type</span>
-<h2>Where OmniScope AI fits</h2><p class="sub">Select a type to compare.</p>
-<div class="tabs" role="tablist" aria-label="Innovation types">
-<button role="tab" id="tab0" aria-controls="panel0" aria-selected="false" tabindex="-1" type="button">Incremental</button>
-<button role="tab" id="tab1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button">Radical</button>
-<button role="tab" id="tab2" aria-controls="panel2" aria-selected="true" tabindex="0" type="button">Disruptive</button>
-<button role="tab" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button">Architectural</button>
-</div>
-<div class="card tabpanel" role="tabpanel" id="panel0" aria-labelledby="tab0" tabindex="0"><h3>Incremental</h3>Small improvements to an existing product. OmniScope is more than a tweak to existing carbon spreadsheets.</div>
-<div class="card tabpanel" role="tabpanel" id="panel1" aria-labelledby="tab1" tabindex="0"><h3>Radical</h3>A brand-new technology that creates a new market. Carbon accounting already exists, so this is not a new category.</div>
-<div class="card tabpanel on pick" role="tabpanel" id="panel2" aria-labelledby="tab2" tabindex="0"><h3>Disruptive ✓ OmniScope AI is here</h3>Today only large firms can afford consultants for Scope 3 reports. OmniScope starts simple and affordable, serving small and mid-size manufacturers and exporters who are underserved, then moves upmarket. Predicting from a few inputs aims to replace slow, expensive audits.</div>
-<div class="card tabpanel" role="tabpanel" id="panel3" aria-labelledby="tab3" tabindex="0"><h3>Architectural</h3>Reusing existing components in a new structure. OmniScope uses standard regression, but the value is the affordable model, not a new arrangement of parts.</div>
-</div></section>
+        <section id="3i" style="background:#fff">
+            <div class="wrap">
+                <span class="tag" style="color:#1f9d6b">The 3-I model</span>
+                <h2>Idea, Implementation, Impact</h2>
+                <p class="sub">&nbsp;</p>
 
-<section class="dark" id="founder"><div class="wrap">
-<span class="tag">Founder profile</span>
-<h2>Uzair Khan, Entrepreneur</h2><p class="sub">BS Artificial Intelligence, University of Management and Technology (UMT)</p>
-<div class="card">I act as an <b>entrepreneur</b>. I am not improving a company from the inside (intrapreneur) or running an existing system (manager). I spotted a gap, I am building a new venture from scratch, and I carry the risk of testing the idea in the market myself.</div>
-</div></section>
+                <div class="grid">
+                    <div class="card">
+                        <div class="panel-n">I</div>
+                        <h3>Idea</h3>
+                        <p>An application designed to estimate Scope 3 emissions for manufacturers and exporters. Estimates above a configurable threshold can be highlighted for further review, supporting progress toward SDGs 9, 12 and 13.</p>
+                    </div>
+                    <div class="card">
+                        <div class="panel-n">I</div>
+                        <h3>Implementation</h3>
+                        <p>Planned: train and evaluate a regression model using a relevant emissions dataset. Users will provide operational inputs and receive an estimated emissions value. The interactive demo below currently uses a placeholder formula, not the planned model.</p>
+                    </div>
+                    <div class="card">
+                        <div class="panel-n">I</div>
+                        <h3>Impact</h3>
+                        <p>Make early emissions estimates more accessible so industries can identify areas for investigation, set reduction targets and make more informed sustainability decisions.</p>
+                    </div>
+                </div>
 
-<section id="money"><div class="wrap">
-<span class="tag" style="color:#1f9d6b">Business model</span>
-<h2>How OmniScope AI earns money</h2><p class="sub">Three planned revenue streams. Pricing is not yet set and there are no customers yet.</p>
-<div class="diagram">
-<svg viewBox="0 0 900 340" width="100%" style="min-width:640px" role="img" aria-label="Revenue flow diagram">
-<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#112339"/></marker></defs>
-<rect x="20" y="30" width="190" height="70" rx="12" fill="#e8eef6"/><text x="115" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Factories</text><text x="115" y="82" text-anchor="middle" font-size="12" fill="#5b6b7e">SMEs and manufacturers</text>
-<rect x="20" y="135" width="190" height="70" rx="12" fill="#e8eef6"/><text x="115" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Exporters</text><text x="115" y="187" text-anchor="middle" font-size="12" fill="#5b6b7e">Need emission reports</text>
-<rect x="20" y="240" width="190" height="70" rx="12" fill="#e8eef6"/><text x="115" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Auditors and banks</text><text x="115" y="292" text-anchor="middle" font-size="12" fill="#5b6b7e">Green financing checks</text>
-<line x1="210" y1="65" x2="340" y2="155" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
-<line x1="210" y1="170" x2="340" y2="170" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
-<line x1="210" y1="275" x2="340" y2="185" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
-<rect x="345" y="125" width="210" height="90" rx="16" fill="#112339"/><text x="450" y="162" text-anchor="middle" font-size="18" font-weight="800" fill="#3ddc97">OmniScope AI</text><text x="450" y="186" text-anchor="middle" font-size="12" fill="#cfd9e6">Scope 3 prediction engine</text>
-<line x1="555" y1="150" x2="680" y2="65" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
-<line x1="555" y1="170" x2="680" y2="170" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
-<line x1="555" y1="190" x2="680" y2="275" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
-<rect x="685" y="30" width="195" height="70" rx="12" fill="#ecfbf4" stroke="#3ddc97" stroke-width="2"/><text x="782" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Monthly subscription</text><text x="782" y="82" text-anchor="middle" font-size="12" fill="#5b6b7e">Unlimited predictions</text>
-<rect x="685" y="135" width="195" height="70" rx="12" fill="#ecfbf4" stroke="#3ddc97" stroke-width="2"/><text x="782" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Per-report fee</text><text x="782" y="187" text-anchor="middle" font-size="12" fill="#5b6b7e">Certified PDF reports</text>
-<rect x="685" y="240" width="195" height="70" rx="12" fill="#ecfbf4" stroke="#3ddc97" stroke-width="2"/><text x="782" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">API licensing</text><text x="782" y="292" text-anchor="middle" font-size="12" fill="#5b6b7e">For auditors and banks</text>
-</svg></div>
-<div class="streams">
-<div class="card"><h3>1. Monthly subscriptions</h3><p>For manufacturers and exporters who want ongoing access to emission predictions.</p></div>
-<div class="card"><h3>2. Per-report fees</h3><p>For detailed, shareable emissions reports on demand.</p></div>
-<div class="card"><h3>3. API licensing</h3><p>For auditors, financial institutions and other platforms that need predictions inside their own tools.</p></div>
-</div>
-</div></section>
+                <div class="impact">
+                    <strong>&lt; 5 min</strong>
+                    <span><b>Project target — not yet achieved:</b> reduce the time needed to produce an initial Scope 3 estimate to under five minutes per report. The baseline and target still need to be validated through testing.</span>
+                </div>
 
-<section id="waitlist" class="dark"><div class="wrap">
-<span class="tag">Be first</span>
-<h2>Join the waitlist</h2><p class="sub">Get early access when OmniScope AI launches.</p>
-<form id="wl" novalidate>
-<div><label for="n">Full name</label><input id="n" autocomplete="name" required aria-describedby="en"><div class="err" id="en"></div></div>
-<div><label for="em">Email</label><input id="em" type="email" autocomplete="email" required aria-describedby="ee"><div class="err" id="ee"></div></div>
-<div><label for="r">I am a</label><select id="r" required aria-describedby="er"><option value="">Select role</option><option>Factory owner</option><option>Exporter</option><option>Auditor / bank</option><option>Investor</option><option>Other</option></select><div class="err" id="er"></div></div>
-<button class="btn" id="wbtn" type="submit">Join waitlist</button>
-<p id="demonote" class="demonote" hidden>Demo mode: no backend is connected, so submissions are checked but not saved.</p>
-<div id="wstatus" class="wstatus" role="status" aria-live="polite" hidden></div>
-</form>
-</div></section>
+                <div id="demo" class="demo-wrap">
+                    <h3>Emissions predictor <span class="badge">Illustrative demo</span></h3>
+                    <div class="card">
+                        <p class="sub" style="margin-bottom:16px">This presentation demo uses a placeholder formula. It is not a trained, scientifically validated or compliance-grade emissions prediction.</p>
+                        <form id="pf" novalidate>
+                            <div class="demo">
+                                <div>
+                                    <label for="d1">Production (tonnes)</label>
+                                    <input id="d1" type="number" inputmode="decimal" min="0" step="any" value="500" required aria-describedby="e1">
+                                    <div class="err" id="e1"></div>
+                                </div>
+                                <div>
+                                    <label for="d2">Energy (MWh)</label>
+                                    <input id="d2" type="number" inputmode="decimal" min="0" step="any" value="800" required aria-describedby="e2">
+                                    <div class="err" id="e2"></div>
+                                </div>
+                                <div>
+                                    <label for="d3">Export distance (km)</label>
+                                    <input id="d3" type="number" inputmode="decimal" min="0" step="any" value="6000" required aria-describedby="e3">
+                                    <div class="err" id="e3"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn-dark" id="calc" type="submit">Predict emissions</button>
+                        </form>
+                        <div id="result" class="result" hidden aria-live="polite"></div>
+                        <p class="note"><b>Disclaimer:</b> actual Scope 3 accounting requires appropriate activity data, emission factors, methodology and validation. The value and threshold shown here are for demonstration only.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<footer>
-<div class="ft">© 2026 OmniScope AI · Supporting SDGs 9, 12 and 13</div>
-<div class="team">
-<span> Uzair Khan</span>
-</div>
-</footer>
+        <section id="innovation">
+            <div class="wrap">
+                <span class="tag" style="color:#1f9d6b">Innovation type</span>
+                <h2>Where OmniScope AI fits</h2>
+                <p class="sub">Select a type to compare the innovation categories.</p>
 
-<script src="script.js" defer></script>
+                <div class="tabs" role="tablist" aria-label="Innovation types">
+                    <button role="tab" id="tab0" aria-controls="panel0" aria-selected="false" tabindex="-1" type="button">Incremental</button>
+                    <button role="tab" id="tab1" aria-controls="panel1" aria-selected="false" tabindex="-1" type="button">Radical</button>
+                    <button role="tab" id="tab2" aria-controls="panel2" aria-selected="true" tabindex="0" type="button">Disruptive</button>
+                    <button role="tab" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1" type="button">Architectural</button>
+                </div>
+
+                <div class="card tabpanel" role="tabpanel" id="panel0" aria-labelledby="tab0" tabindex="0">
+                    <h3>Incremental</h3>
+                    <p>Incremental innovation improves an existing product or process. OmniScope AI aims to go beyond simply adding features to conventional carbon-accounting spreadsheets.</p>
+                </div>
+                <div class="card tabpanel" role="tabpanel" id="panel1" aria-labelledby="tab1" tabindex="0">
+                    <h3>Radical</h3>
+                    <p>Radical innovation introduces a substantially new technology or market. Carbon accounting and emissions software already exist, so OmniScope AI is not claiming to create this category.</p>
+                </div>
+                <div class="card tabpanel on pick" role="tabpanel" id="panel2" aria-labelledby="tab2" tabindex="0">
+                    <h3>Disruptive — proposed position</h3>
+                    <p>OmniScope AI aims to make preliminary Scope 3 estimates more accessible to small and mid-sized manufacturers and exporters that may not have the resources for extensive consulting engagements. This is the intended disruptive opportunity; it has not yet been validated in the market.</p>
+                </div>
+                <div class="card tabpanel" role="tabpanel" id="panel3" aria-labelledby="tab3" tabindex="0">
+                    <h3>Architectural</h3>
+                    <p>Architectural innovation recombines existing components in a new system. OmniScope AI plans to combine established machine-learning and emissions-data methods in an accessible workflow.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="dark" id="founder">
+            <div class="wrap">
+                <span class="tag">Founder profile</span>
+                <h2>Uzair Khan, Founder</h2>
+                <p class="sub">Artificial Intelligence</p>
+                <div class="card">I'm Uzair Khan, the founder of <b>OmniScope AI</b>. With a background in Artificial Intelligence, I'm interested in applying machine learning to practical environmental challenges. My goal is to explore how accessible emissions intelligence can help manufacturers and exporters better understand their value-chain impact and make more informed decisions.</div>
+            </div>
+        </section>
+
+        <section id="money">
+            <div class="wrap">
+                <span class="tag" style="color:#1f9d6b">Business model</span>
+                <h2>How OmniScope AI plans to earn revenue</h2>
+                <p class="sub">Three proposed revenue streams. Pricing is not yet set, and the business has no paying customers at this stage.</p>
+
+                <div class="diagram">
+                    <svg viewBox="0 0 900 340" width="100%" style="min-width:640px" role="img" aria-label="Proposed revenue model: factories, exporters and auditors or banks use OmniScope AI, which may earn revenue through subscriptions, per-report fees and API licensing.">
+                        <defs>
+                            <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8z" fill="#112339"/></marker>
+                        </defs>
+                        <rect x="20" y="30" width="190" height="70" rx="12" fill="#e8eef6"/>
+                        <text x="115" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Factories</text>
+                        <text x="115" y="82" text-anchor="middle" font-size="12" fill="#5b6b7e">SMEs and manufacturers</text>
+                        <rect x="20" y="135" width="190" height="70" rx="12" fill="#e8eef6"/>
+                        <text x="115" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Exporters</text>
+                        <text x="115" y="187" text-anchor="middle" font-size="12" fill="#5b6b7e">Need emissions insights</text>
+                        <rect x="20" y="240" width="190" height="70" rx="12" fill="#e8eef6"/>
+                        <text x="115" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Auditors and banks</text>
+                        <text x="115" y="292" text-anchor="middle" font-size="12" fill="#5b6b7e">Potential platform users</text>
+                        <line x1="210" y1="65" x2="340" y2="155" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
+                        <line x1="210" y1="170" x2="340" y2="170" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
+                        <line x1="210" y1="275" x2="340" y2="185" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
+                        <rect x="345" y="125" width="210" height="90" rx="16" fill="#112339"/>
+                        <text x="450" y="162" text-anchor="middle" font-size="18" font-weight="800" fill="#3ddc97">OmniScope AI</text>
+                        <text x="450" y="186" text-anchor="middle" font-size="12" fill="#cfd9e6">Scope 3 estimation platform</text>
+                        <line x1="555" y1="150" x2="680" y2="65" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
+                        <line x1="555" y1="170" x2="680" y2="170" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
+                        <line x1="555" y1="190" x2="680" y2="275" stroke="#112339" stroke-width="2" marker-end="url(#a)"/>
+                        <rect x="685" y="30" width="195" height="70" rx="12" fill="#ecfbf4" stroke="#3ddc97" stroke-width="2"/>
+                        <text x="782" y="60" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Subscription</text>
+                        <text x="782" y="82" text-anchor="middle" font-size="12" fill="#5b6b7e">Ongoing platform access</text>
+                        <rect x="685" y="135" width="195" height="70" rx="12" fill="#ecfbf4" stroke="#3ddc97" stroke-width="2"/>
+                        <text x="782" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">Per-report fee</text>
+                        <text x="782" y="187" text-anchor="middle" font-size="12" fill="#5b6b7e">Downloadable reports</text>
+                        <rect x="685" y="240" width="195" height="70" rx="12" fill="#ecfbf4" stroke="#3ddc97" stroke-width="2"/>
+                        <text x="782" y="270" text-anchor="middle" font-size="15" font-weight="700" fill="#112339">API licensing</text>
+                        <text x="782" y="292" text-anchor="middle" font-size="12" fill="#5b6b7e">Third-party integrations</text>
+                    </svg>
+                </div>
+
+                <div class="streams">
+                    <div class="card">
+                        <h3>1. Monthly subscriptions</h3>
+                        <p>For manufacturers and exporters seeking ongoing access to emissions estimates and platform features.</p>
+                    </div>
+                    <div class="card">
+                        <h3>2. Per-report fees</h3>
+                        <p>For detailed, downloadable emissions reports generated on demand. Reports will not be described as certified unless an appropriate certification process is established.</p>
+                    </div>
+                    <div class="card">
+                        <h3>3. API licensing</h3>
+                        <p>For auditors, financial institutions and other platforms that may want to integrate estimation capabilities into their own tools.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="waitlist" class="dark">
+            <div class="wrap">
+                <span class="tag">Be first</span>
+                <h2>Join the waitlist</h2>
+                <p class="sub">Register your interest in early access to OmniScope AI.</p>
+
+                <form id="wl" novalidate>
+                    <div>
+                        <label for="n">Full name</label>
+                        <input id="n" type="text" autocomplete="name" minlength="2" maxlength="100" required aria-describedby="en">
+                        <div class="err" id="en"></div>
+                    </div>
+                    <div>
+                        <label for="em">Email</label>
+                        <input id="em" type="email" autocomplete="email" maxlength="254" required aria-describedby="ee">
+                        <div class="err" id="ee"></div>
+                    </div>
+                    <div>
+                        <label for="r">I am a</label>
+                        <select id="r" required aria-describedby="er">
+                            <option value="">Select role</option>
+                            <option value="Factory owner">Factory owner</option>
+                            <option value="Exporter">Exporter</option>
+                            <option value="Auditor / bank">Auditor / bank</option>
+                            <option value="Investor">Investor</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="err" id="er"></div>
+                    </div>
+                    <button class="btn" id="wbtn" type="submit">Join waitlist</button>
+                    <p id="demonote" class="demonote" hidden>Demo mode: the waitlist database is not configured, so submissions are not being saved.</p>
+                    <div id="wstatus" class="wstatus" role="status" aria-live="polite" hidden></div>
+                    <p class="note">By submitting, you agree that OmniScope AI may use these details to contact you about the project and early access. Do not submit confidential business information.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="ft">© 2026 OmniScope AI · Supporting SDGs 9, 12 and 13</div>
+        <div class="team"><span>Uzair Khan</span></div>
+    </footer>
+
+    <!-- Load Supabase before the application script. Both are deferred and execute in order. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
