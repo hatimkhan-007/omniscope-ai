@@ -121,7 +121,7 @@ Expected response:
 
 ## Project Links
 
-- **Live Website:** Add deployment URL
+- **Live Website:** [(https://omniscope-ai-52aee.web.app/)](https://omniscope-ai-52aee.web.app/)
 - **GitHub Repository:** https://github.com/hatimkhan-007/omniscope-ai
 
 ---
