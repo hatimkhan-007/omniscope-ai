@@ -124,6 +124,13 @@ Expected response:
 - **Live Website:** [(https://omniscope-ai-52aee.web.app/)](https://omniscope-ai-52aee.web.app/)
 - **GitHub Repository:** https://github.com/hatimkhan-007/omniscope-ai
 
+## Team Members
+  -  Uzair Khan    F2024376506 ( Leader )
+  -  Zaina Farooq  F2024376193
+  -  Laiba Afzal   F2024376392
+  -  Shameer John  F2024376399
+  -  Kashif Hafeez F2024376314
+
 ---
 
 **OmniScope AI — Building a smarter, more sustainable industrial future.**
